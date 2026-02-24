@@ -1,0 +1,66 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: 0 0% 100%;
+  --foreground: 210 30% 15%;
+  --primary: 209 92% 45%;
+  --secondary: 271 41% 40%;
+  --accent: 201 100% 45%;
+  --muted: 210 10% 92%;
+  --muted-foreground: 210 8% 45%;
+  --border: 210 10% 88%;
+  --radius: 0.5rem;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: 210 40% 8%;
+    --foreground: 210 40% 98%;
+    --primary: 209 92% 45%;
+    --secondary: 271 41% 60%;
+    --accent: 201 100% 45%;
+    --muted: 210 10% 20%;
+    --muted-foreground: 210 8% 60%;
+    --border: 210 10% 25%;
+  }
+}
+
+body {
+  color: hsl(var(--foreground));
+  background: hsl(var(--background));
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@layer components {
+  .container {
+    @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
+  }
+
+  .btn-primary {
+    @apply bg-primary text-white px-6 py-2 rounded-lg font-medium hover:opacity-90 transition-opacity;
+  }
+
+  .btn-secondary {
+    @apply bg-secondary text-white px-6 py-2 rounded-lg font-medium hover:opacity-90 transition-opacity;
+  }
+
+  .card {
+    @apply bg-background border border-border rounded-lg p-6 shadow-sm;
+  }
+}
